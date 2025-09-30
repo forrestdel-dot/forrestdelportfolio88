@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* iOS Safari Mobile Fixes */
+@media screen and (max-width: 768px) {
+  /* Prevent zoom on input focus for iOS */
+  input, textarea, select {
+    font-size: 16px;
+  }
+  
+  /* Fix mobile touch targets */
+  button, a {
+    touch-action: manipulation;
+  }
+
+  /* Mobile hero background - slight crop for better mobile display */
+  #hero-bg {
+    background-size: cover !important;
+    background-position: center 20% !important;
+    background-attachment: scroll !important;
+  }
+}
+
+/* Removed glitch animation - replaced with letter wave effect */
+
+:root {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 15%);
+  --muted-foreground: hsl(0, 0%, 70%);
+  --popover: hsl(0, 0%, 5%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 5%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 20%);
+  --primary: hsl(0, 0%, 100%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 15%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(0, 0%, 15%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(0, 0%, 100%);
+  --radius: 0rem;
+}
+
+/* Translucent overlay for sections */
+.section-overlay {
+  background-color: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(2px);
+}
+
+.dark {
+  --background: hsl(0, 0%, 0%);
+  --foreground: hsl(0, 0%, 100%);
+  --muted: hsl(0, 0%, 15%);
+  --muted-foreground: hsl(0, 0%, 70%);
+  --popover: hsl(0, 0%, 5%);
+  --popover-foreground: hsl(0, 0%, 100%);
+  --card: hsl(0, 0%, 5%);
+  --card-foreground: hsl(0, 0%, 100%);
+  --border: hsl(0, 0%, 20%);
+  --input: hsl(0, 0%, 20%);
+  --primary: hsl(0, 0%, 100%);
+  --primary-foreground: hsl(0, 0%, 0%);
+  --secondary: hsl(0, 0%, 15%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(0, 0%, 15%);
+  --accent-foreground: hsl(0, 0%, 100%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(0, 0%, 80%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased text-foreground overflow-x-hidden bg-black;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+
+
+/* Translucent background utility classes */
+.bg-translucent-black {
+  background-color: var(--translucent-black);
+}
+
+.bg-translucent-light {
+  background-color: var(--translucent-light);
+}
+
+.bg-translucent-overlay {
+  background-color: var(--translucent-overlay);
+}
+
+/* Parallax background */
+.parallax-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+/* Album hover animations */
+.album-tile {
+  perspective: 1000px;
+}
+
+.album-cover {
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease-out;
+}
+
+.album-info {
+  transform-style: preserve-3d;
+  transition: all 0.5s ease-out;
+}
+
+/* Bebas Neue font family */
+.font-bebas {
+  font-family: 'Bebas Neue', sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+/* Inter font family */
+.font-inter {
+  font-family: 'Inter', sans-serif;
+}
+
+/* Button hover effects */
+.btn-outline {
+  @apply border border-white px-8 py-3 text-sm uppercase tracking-wider transition-all duration-300;
+}
+
+.btn-outline:hover {
+  @apply bg-white text-black;
+}
+
+/* Gallery scroll container */
+.gallery-container {
+  transition: transform 0.7s ease-out;
+  will-change: transform;
+}
+
+/* Video section backgrounds */
+.video-bg {
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* Contact dropdown animation */
+.contact-dropdown {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+  .parallax-bg {
+    background-attachment: scroll;
+  }
+  
+  .video-bg {
+    background-attachment: scroll;
+  }
+}
